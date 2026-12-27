@@ -1,0 +1,86 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Private datasets
+data/*
+!data/.gitkeep
+*.zip
+*.jsonl
+
+# Database and logs
+*.db
+*.sqlite3
+*.log
+logs/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary Python reference
+backend-python/
+
+# Java
+target/
+*.class
+*.jar
+*.war
+*.iml
+.classpath
+.project
+.settings/
+
+# Local configuration
+application-local.properties
+
+
+# Dellivery pilot privacy and build outputs
+**/.env
+**/.env.*
+!**/.env.example
+**/application-local.properties
+**/application-*.local.properties
+**/*local*.properties
+**/target/
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.idea/
+**/.vscode/
+**/*.log
+**/*.zip
+**/*.jsonl
+**/*.dump
+**/*.bak
+**/*.pem
+**/*.p12
+**/*.jks
+**/*.key
+**/dumps/
+/data/
+/backend/data/
+**/pilot-fixtures.tsv
+**/pilot-fixture*.tsv
+**/screenshots/
+**/application-secrets.properties

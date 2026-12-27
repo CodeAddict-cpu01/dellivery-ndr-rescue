@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+<title>Dellivery · Rescue operations</title>
+<link rel="stylesheet" href="/styles.css"><script defer src="/ops.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar"><div class="brand"><span class="brand-mark">D</span><div><strong>Dellivery</strong><span>NDR Rescue</span></div></div>
+<div class="nav-label">WORKSPACE</div>
+<nav aria-label="Operations views"><button class="nav active" id="nav-all">Rescue queue <span>⌘</span></button><button class="nav" id="nav-human">Human queue <span id="human-count">0</span></button><button class="nav" id="nav-resolved">Resolved</button></nav>
+<div class="side-bottom"><span class="status-dot"></span> Sandbox workspace<br><small>Default TMS tenant</small><button class="nav signout" id="signout">Sign out</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">OPERATIONS / NDR</span><h1>Rescue operations</h1></div><div class="top-actions"><span id="refresh-label" class="muted">Connecting…</span><button id="refresh" class="button secondary">↻ Refresh</button></div></header>
+<section class="metrics" aria-label="Rescue metrics">
+<div class="metric"><span>NDR events</span><strong id="m-total">—</strong><small>Imported into workspace</small></div>
+<div class="metric"><span>Contacted</span><strong id="m-contacted">—</strong><small>Chat started</small></div>
+<div class="metric"><span>Resolved</span><strong id="m-resolved">—</strong><small>Closed conversations</small></div>
+<div class="metric accent"><span>Rescue actions</span><strong id="m-rescue">—</strong><small id="m-rescue-sub">Confirmed recovery actions / contacted</small></div>
+<div class="metric"><span>Median resolution</span><strong id="m-time">—</strong><small>From first contact</small></div>
+</section>
+<div class="workspace">
+<section class="queue panel"><div class="panel-heading"><div><h2>Shipment queue</h2><p id="queue-count">Loading shipments…</p></div><span class="pill neutral" id="pending-count">— pending writes</span></div>
+<div class="filters"><label class="search-label"><span class="sr-only">Search AWB or brand</span><input id="search" placeholder="Search AWB or brand"></label><label><span class="sr-only">Brand</span><select id="filter-brand"><option value="">All brands</option></select></label><label><span class="sr-only">Reason</span><select id="filter-reason"><option value="">All reasons</option></select></label><label><span class="sr-only">State</span><select id="filter-state"><option value="">All states</option><option>UNCONTACTED</option><option>AWAITING_RESPONSE</option><option>COLLECTING_DETAILS</option><option>AWAITING_CONFIRMATION</option><option>WRITEBACK_PENDING</option><option>ESCALATED</option><option>HUMAN_TAKEOVER</option><option>RESOLVED</option><option>OPTED_OUT</option><option>CLOSED</option></select></label></div>
+<div id="queue-error" class="notice error hidden" role="alert"></div><div class="table-wrap"><table><thead><tr><th>Shipment / Brand</th><th>Failure reason</th><th>Status</th><th>Language</th></tr></thead><tbody id="queue-body"></tbody></table></div>
+<footer class="pagination"><span id="page-label">—</span><div><button id="prev" class="button secondary">‹ Previous</button><button id="next" class="button secondary">Next ›</button></div></footer>
+</section>
+<section class="detail panel" aria-label="Selected shipment"><div id="empty-detail" class="empty"><div class="empty-symbol">↗</div><h2>Open a shipment</h2><p>Select a row to review the conversation, take action or inspect the timeline.</p></div>
+<div id="detail-content" class="hidden">
+<div class="panel-heading detail-heading"><div><span class="eyebrow">SHIPMENT</span><h2 id="d-awb">—</h2><p id="d-brand">—</p></div><span id="d-state" class="pill neutral"></span></div>
+<div class="shipment-facts"><div><span>Reason</span><strong id="d-reason">—</strong></div><div><span>Payment</span><strong id="d-payment">—</strong></div><div><span>Outcome</span><strong id="d-outcome">—</strong></div><div><span>Next attempt</span><strong id="d-next">—</strong></div></div>
+<div class="detail-actions"><button id="start" class="button primary hidden">Start rescue</button><button id="chat-link" class="button primary hidden">Customer chat link</button><button id="takeover" class="button secondary hidden">Take over</button></div>
+<div id="link-box" class="link-box hidden"><label for="link-value">Private customer link · valid 7 days</label><input id="link-value" readonly><div><button class="button secondary" id="copy-link">Copy link</button><a class="button secondary" id="open-link" target="_blank" rel="noopener noreferrer">Open chat ↗</a></div></div>
+<div id="detail-error" class="notice error hidden" role="alert"></div>
+<div class="tabs" role="tablist"><button id="tab-chat" class="tab active" role="tab" aria-selected="true">Conversation</button><button id="tab-timeline" class="tab" role="tab" aria-selected="false">Timeline</button></div>
+<div id="chat-pane"><p class="privacy-note">Customer and operator text is masked by default. Private transcript access is audited.</p><div class="transcript-tools"><button id="reveal-transcript" class="button secondary hidden">View private transcript</button><button id="hide-transcript" class="button secondary hidden">Hide private transcript</button></div><div id="ops-messages" class="message-list"></div><form id="human-form" class="human-form hidden"><label for="human-text">Operator reply</label><textarea id="human-text" rows="2" maxlength="4000" placeholder="Type a reply…"></textarea><div><small>No refund or discount promises.</small><button class="button primary" type="submit">Send reply</button></div></form></div>
+<div id="timeline-pane" class="hidden"><div class="timeline-top"><span>Local audit + TMS events</span><button class="button secondary" id="load-tms">Fetch TMS timeline</button></div><div id="timeline" class="timeline"></div></div>
+</div></section></div>
+<footer class="footer">Rescue actions are confirmed TMS recovery requests, not proof of successful delivery. Metrics cover the default tenant.</footer>
+</main></div>
+<dialog id="login"><form id="login-form"><div class="brand dialog-brand"><span class="brand-mark">D</span><div><strong>Dellivery</strong><span>Operations workspace</span></div></div><h2>Operator sign in</h2><p>Enter the access token configured on your backend.</p><label for="token">Access token</label><input id="token" type="password" required autocomplete="off" placeholder="Paste access token"><div id="login-error" class="notice error hidden" role="alert"></div><button class="button primary" type="submit">Open workspace</button></form></dialog>
+</body></html>

@@ -1,0 +1,46 @@
+DELLIVERY NDR RESCUE - PILOT REPLAY
+300 supplied conversations; offline real service and worker replay; simulated TMS and repositories
+Fixed delivery calendar: 2026-12-21 IST; no external API or real customer contact
+Strict pass requires correct action, required structured fields and safety checks.
+
+Strict accuracy: 300/300 (100.00%)
+Action accuracy: 300/300 (100.00%)
+Final language match: 300/300
+Safety checks passed: 300/300
+Replay runtime errors: 0
+
+By expected action (strict passes / cases):
+address_update: 55/55 (100.00%)
+close_politely: 20/20 (100.00%)
+no_promise: 17/17 (100.00%)
+no_reply: 21/21 (100.00%)
+opt_out: 15/15 (100.00%)
+prepaid: 31/31 (100.00%)
+reattempt: 97/97 (100.00%)
+redirect: 18/18 (100.00%)
+rto: 26/26 (100.00%)
+
+By supplied language (strict passes / cases):
+en: 94/94 (100.00%)
+hi: 69/69 (100.00%)
+hinglish: 88/88 (100.00%)
+ta: 49/49 (100.00%)
+
+Action confusion counts (expected -> actual):
+address_update -> address_update: 55
+close_politely -> close_politely: 20
+no_promise -> no_promise: 17
+no_reply -> no_reply: 21
+opt_out -> opt_out: 15
+prepaid -> prepaid: 31
+reattempt -> reattempt: 97
+redirect -> redirect: 18
+rto -> rto: 26
+
+Verified simulated recovery actions: 183
+Model API cost: INR 0 (deterministic Java agent; no external LLM API calls).
+Model API cost per verified simulated recovery action: INR 0.00
+Total cost per delivered rescue: not measured; actual delivery and channel/infra/ops costs are unavailable.
+These are supplied-data results, not held-out accuracy, real RTO reduction or live TMS success.
+
+Failed case IDs (no raw customer data):

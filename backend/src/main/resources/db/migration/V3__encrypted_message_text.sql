@@ -1,0 +1,1 @@
+ALTER TABLE messages ADD COLUMN encrypted_text MEDIUMTEXT NULL;
