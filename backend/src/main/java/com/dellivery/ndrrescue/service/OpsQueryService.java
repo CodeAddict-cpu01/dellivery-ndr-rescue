@@ -100,6 +100,11 @@ public class OpsQueryService {
         return result;
     }
 
+    // Aggregate-only; do not fetch shipment rows or conversation transcripts.
+    public Map<String,Object> reviewerMetrics(Long tenantId) {
+        return metrics(tenantId);
+    }
+
     private Map<String,Object> metrics(Long tenantId) {
         Map<String,Object> m = jdbc.queryForMap("""
                 SELECT COUNT(*) AS total_ndrs,

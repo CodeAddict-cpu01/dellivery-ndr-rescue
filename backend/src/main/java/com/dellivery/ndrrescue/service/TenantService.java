@@ -125,6 +125,15 @@ public class TenantService {
         );
     }
 
+    // Read-only lookup for the explicitly enabled sandbox reviewer view.
+    @Transactional(readOnly = true)
+    public Long findDefaultReviewerTenantId() {
+        return tenantRepository.findByExternalTenantId(fingerprint(tmsClient.defaultApiKey()))
+                .filter(Tenant::isActive)
+                .map(Tenant::getId)
+                .orElse(null);
+    }
+
     private String fingerprint(String apiKey) {
 
         try {

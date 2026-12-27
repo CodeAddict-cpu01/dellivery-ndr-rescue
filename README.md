@@ -9,7 +9,7 @@ A Java/Spring Boot delivery-recovery agent and operations workspace for failed c
 - **Hosting:** Railway, Docker and persistent MySQL
 - **Evaluator base URL:** `https://dellivery-ndr-rescue-production-b0b49c6b.up.railway.app`
 
-The evaluator API is enabled for grading. The operations dashboard requires an operator access token, which is shared separately with authorized reviewers. Credentials and customer chat access links are never committed to the repository.
+The evaluator API is enabled for grading. The public [reviewer view](https://dellivery-ndr-rescue-production-b0b49c6b.up.railway.app/reviewer.html) shows live aggregate sandbox metrics when REVIEWER_ENABLED=true and requires no sign-in. Full operations access uses a private operator token. Credentials and customer chat access links are never committed.
 
 ## Verified pilot results
 
@@ -170,3 +170,32 @@ Set secrets through Railway's Variables tab, never in source files. The default 
 - Brand-specific configurable policies are not wired end-to-end. Outbound voice and real WhatsApp delivery are not implemented. Production use also requires customer-level consent across shipments, retention and access controls, delivery receipts and a final-delivery feed.
 
 The dashboard's rescue metric counts verified recovery actions, not parcels proven to have been delivered. A real rollout should measure RTO rate, actual re-attempt delivery success, time to resolution, opt-out rate, incorrect write-backs and total cost per delivered rescue.
+
+
+## Submission access and feature status
+
+**Public reviewer test access:** [Open read-only sandbox overview](https://dellivery-ndr-rescue-production-b0b49c6b.up.railway.app/reviewer.html). No login or token required while `REVIEWER_ENABLED=true`. The root landing page links to this view from the operator sign-in dialog. It displays live aggregate sandbox metrics, without shipment identifiers, transcripts, chat tokens, interactive write actions or private credentials.
+
+**Full operator workspace:** `/index.html` requires the securely configured `OPS_ACCESS_TOKEN`. Share only through a confirmed private channel with authorized reviewers if requested. Do not publish it in the README.
+
+**Automated grading:** Use the exact evaluator endpoints above with an evaluator-provided TMS sandbox key. No operator token is required by these endpoints.
+
+- [Root architecture, including data model and trade-offs](ARCHITECTURE.md)
+- [Environment variable template](.env.example) and [backend template](backend/.env.example)
+- [AI development usage log](AI_USAGE.md)
+
+| Feature | Status |
+|---|---|
+| NDR polling, MySQL persistence and deduplication | Implemented; local and cloud verified |
+| Multilingual conversation and confirmation workflows | Implemented; supplied offline replay passed |
+| Reattempt, corrected address, prepaid link, RTO, STOP | Five live TMS sandbox scenarios passed locally and in cloud |
+| Reliable write-back, retry and lost-response reconciliation | Implemented; covered by tests |
+| Customer browser chat, operator queue, takeover and timeline | Implemented; locally verified |
+| One reminder followed by escalation | Implemented; locally verified |
+| Required grading API | Implemented; sandbox smoke tested |
+| Read-only public reviewer metrics | Added; verify deployment before submitting |
+| Brand-specific policies end to end | Partial; schema exists |
+| Real WhatsApp/voice, final delivery measurement | Not implemented |
+
+Reviewer access is optional and sandbox-only. Keep `REVIEWER_ENABLED=false` when the service contains real customer data or after grading. The public view is not equivalent to privileged operations access.
+

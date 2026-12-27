@@ -37,7 +37,7 @@ test API returns 404 (e.g. `GET /api/test/tms/connection`). Verify that ops call
 without the token are rejected (401), and enable and smoke-test the two grading
 hooks with an isolated sandbox tenant. Re-run the five TMS workflows after
 deployment, then check persistence after restarting the app. Keep the grading
-URL live until review. The container has not yet been built or deployed.
+URL live until review. The Railway sandbox deployment and five live smoke scenarios were verified on 27 December 2026.
 
 GitHub: create a new public repository after brief unlock. Run the local
 preflight audit, review every staged filename, then commit/push source,
@@ -46,3 +46,9 @@ ZIP, raw chats, API keys, screenshots of customer chat URLs, database dumps or
 local config. If a secret appeared in earlier Git commits, rotate it and
 remove the sensitive history before publishing. The basic audit checks paths
 and property values but is not a complete secret scanner.
+
+## Reviewer access during grading
+
+Set `REVIEWER_ENABLED=true` on the sandbox application service only, redeploy, and test `/reviewer.html` in a private browser window. Verify `GET /api/reviewer/summary` returns only numerical aggregate metrics and `GET /api/ops/dashboard` remains 401 without the operator token. Keep ordinary test routes disabled. Set the health check to `/actuator/health` if the hosting service supports it.
+
+The submission requires the same public URL through 31 January 2027. Check Railway plan, actual resource usage, funding, and database retention before submitting. The trial alone is not sufficient. Keep the service and database alive, and recheck the HTTPS URL and evaluator API after any plan transition.

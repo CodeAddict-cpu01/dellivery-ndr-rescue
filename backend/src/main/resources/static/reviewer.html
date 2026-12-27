@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+<title>Dellivery | Reviewer workspace</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/reviewer.css">
+<script defer src="/reviewer.js"></script>
+</head>
+<body>
+<div class="app-shell reviewer-shell">
+<aside class="sidebar">
+<div class="brand"><span class="brand-mark">D</span><div><strong>Dellivery</strong><span>NDR Rescue</span></div></div>
+<div class="nav-label">REVIEWER ACCESS</div>
+<nav aria-label="Reviewer navigation"><a class="nav active" href="/reviewer.html">Overview</a><a class="nav" href="/index.html">Operator sign in</a></nav>
+<div class="side-bottom"><span class="status-dot"></span> Sandbox workspace<br><small>Read-only metrics</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">SANDBOX / REVIEWER</span><h1>Rescue operations</h1></div><div class="top-actions"><span id="updated" class="muted" aria-live="polite">Connecting...</span><button id="refresh-review" class="button secondary">Refresh</button></div></header>
+<p class="review-intro">Live summary of the default TMS sandbox. No sign-in is required for this read-only view. Shipment details, private transcripts and operational actions require authorized operator access.</p>
+<div id="review-error" class="notice error hidden" role="alert"></div>
+<section class="metrics" aria-label="Live sandbox rescue metrics">
+<div class="metric"><span>NDR events</span><strong id="total_ndrs">-</strong><small>Imported into workspace</small></div>
+<div class="metric"><span>Contacted</span><strong id="contacted">-</strong><small>Chat started</small></div>
+<div class="metric"><span>Resolved</span><strong id="resolved">-</strong><small>Closed conversations</small></div>
+<div class="metric accent"><span>Rescue actions</span><strong id="rescue_actions">-</strong><small id="rescue-note">Confirmed recovery requests</small></div>
+<div class="metric"><span>Median resolution</span><strong id="median_resolution_minutes">-</strong><small>Minutes from first contact</small></div>
+</section>
+<div class="review-grid">
+<section class="panel review-panel"><h2>Current workload</h2><dl class="review-workload"><div><dt>Human queue</dt><dd id="human_queue">-</dd></div><div><dt>Pending write-backs</dt><dd id="pending_writebacks">-</dd></div></dl><p>Recovery requests are not proof of final delivery. Isolated evaluator tenants are not included in this summary.</p></section>
+<section class="panel review-panel"><h2>Test the actual agent</h2><p>The required grading API starts a conversation with your own TMS sandbox key and processes customer messages, including confirmed write-back. See the repository README for the exact request and response contract.</p><a class="button primary" href="https://github.com/CodeAddict-cpu01/dellivery-ndr-rescue" rel="noopener noreferrer" target="_blank">View GitHub documentation</a></section>
+</div>
+<section class="panel review-panel"><h2>Verified pilot evidence</h2><div class="review-evidence"><div><strong>5 / 5</strong><span>Live sandbox smoke scenarios</span></div><div><strong>300 / 300</strong><span>Supplied offline conversation replays</span></div><div><strong>4</strong><span>Languages: English, Hindi, Hinglish, Tamil</span></div></div><p>Historical test results from 27 December 2026. Offline tests are not held-out accuracy, real RTO reduction or production delivery success. See the README for the test scope and limitations.</p></section>
+<footer class="footer">Reviewer view contains numerical aggregates only. The operator dashboard and evaluator endpoints keep their own access controls.</footer>
+</main></div></body></html>
